@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <title>Mentari Mart || Point of Sale</title>
+    <meta name="claude:search" content="Aplikasi kasir (point of sale) modern bergaya minimarket Mentari Mart. Kasir mencari atau memindai barcode produk, menambah barang baru, memakai diskon member, memilih bayar tunai, QRIS, atau debit, lalu melihat kembalian dan struk. Tampilan biru, kuning, merah dengan kartu produk dan panel keranjang. Disebut juga web POS toko atau mesin kasir minimarket.">
+    <meta name="description" content="Aplikasi kasir (point of sale) bergaya minimarket Mentari Mart: katalog, keranjang, diskon member, pembayaran, scan barcode, struk.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+    <meta name="theme-color" content="#0a3f95">
+    <link rel="stylesheet" href="css/base.css?v=8">
+    <link rel="stylesheet" href="css/layout.css?v=8">
+    <link rel="stylesheet" href="css/components.css?v=8">
+    <link rel="stylesheet" href="css/catalog.css?v=8">
+    <link rel="stylesheet" href="css/cart.css?v=8">
+    <link rel="stylesheet" href="css/receipt.css?v=8">
+    <link rel="stylesheet" href="css/scanner.css?v=8">
+    <link rel="stylesheet" href="css/profile.css?v=8">
+    <link rel="stylesheet" href="css/product.css?v=8">
+    <link rel="stylesheet" href="css/login.css?v=8">
+    <link rel="stylesheet" href="css/qris.css?v=8">
+    <link rel="stylesheet" href="css/manage.css?v=8">
+    <link rel="stylesheet" href="css/shop.css?v=8">
+    <link rel="stylesheet" href="css/header.css?v=8">
+    <link rel="stylesheet" href="css/admin.css?v=8">
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="ovl show" id="lov">
+        <div class="lcard">
+            <div class="lhero">
+                <span class="logo" style="width: 350px; margin: auto; text-align: center;">
+                    <img src="./assets/MENTARI logo.svg" style="padding-left: 0%; width: 10%;">
+                    <b style="margin-left: 3%;">MENTARI MART</b>
+                </span>
+                <h2 style="margin: auto; text-align: center; padding-top: 3%;">Sabar Melayani Sepenuh Hati<br>Senyum Tulus Mencerahkan Hari</h2>
+                <p style="margin: auto"><em style="font-weight: 900;">SELAMAT BEKERJA</em></p>
+                <svg viewBox="0 0 320 170" aria-hidden="true">
+                    <rect x="20" y="40" width="280" height="122" rx="10" fill="#fff"/>
+                    <rect x="20" y="40" width="280" height="26" fill="#ffc20e"/>
+                    <rect x="20" y="66" width="280" height="8" fill="#e4002b"/>
+                    <g fill="#cfe0fb">
+                        <rect x="36" y="88" width="76" height="62" rx="6"/>
+                        <rect x="208" y="88" width="76" height="62" rx="6"/>
+                    </g>
+                    <rect x="128" y="88" width="64" height="74" rx="6" fill="#0a3f95"/>
+                    <path d="M160 90v72" stroke="#cfe0fb" stroke-width="3"/>
+                    <path d="M36 119h76M208 119h76" stroke="#fff" stroke-width="5"/>
+                    <g fill="#0b55c9">
+                        <path d="M46 102h12v14H46zM64 98h10v18H64zM82 105h18v11H82zM220 104h16v12h-16zM246 98h10v18h-10zM50 132h20v14H50zM226 130h12v16h-12z"/>
+                    </g>
+                    <g fill="#e4002b">
+                        <circle cx="96" cy="140" r="8"/>
+                        <circle cx="262" cy="139" r="9"/>
+                    </g>
+                    <rect x="6" y="162" width="308" height="6" rx="3" fill="#062b6b"/>
+                </svg>
+            </div>
+            <form class="sbox lbox" id="lf">
+                <h2 style="text-align: center;">Selamat Datang</h2>
+                <label for="lu" style="padding-left: 5%">Username</label>
+                <input id="lu" autocomplete="username" autocapitalize="none" placeholder="ketik username" required>
+                <label for="lp" style="padding-left: 5%">Password</label>
+                <input id="lp" type="password" autocomplete="current-password" placeholder="masukkan password" required>
+                <label class="see">
+                    <input type="checkbox" id="lsee"> Tampilkan password
+                </label>
+                <div id="lms" role="alert"></div>
+                <button class="btn" type="submit">Masuk</button>
+            </form>
+        </div>
+    </div>
+
+    <header>
+        <span class="logo" style="width: 15%; width: fit-content;">
+            <img src="./assets/MENTARI logo.svg"><b>MENTARI MART</b>
+        </span>
+        <span class="sub">Point of Sale</span>
+        <div class="ks">
+            <label class="av" title="Ganti foto kasir">
+                <span id="avi"></span>
+                <input type="file" id="kf" accept="image/*">
+            </label>
+            <div>
+                <input id="kn" placeholder="Ketik nama kasir" maxlength="30" aria-label="Nama kasir">
+                <small id="ksm">Kasir 01 &middot; sedang bertugas</small>
+            </div>
+        </div>
+        <div class="stats" id="stats">
+            <div class="st">
+                <small>Transaksi hari ini</small>
+                <b id="st1">0</b>
+            </div>
+            <div class="st">
+                <small>Penjualan hari ini</small>
+                <b id="st2">Rp0</b>
+            </div>
+        </div>
+        <div class="st tm">
+            <small id="tmd"></small>
+            <b id="tmt"></b>
+        </div>
+        <span class="clock" id="clock"></span>
+        <button class="out" id="tema" type="button">Tema</button>
+        <button class="out" id="kel" type="button">Kelola Barang</button>
+        <button class="out" id="dsb" type="button">Diskon</button>
+        <button class="out adm" id="adm" type="button">Laporan &amp; Stok <b id="warn"></b></button>
+        <button class="out" id="logout" type="button">Keluar</button>
+    </header>
+
+    <main>
+        <section class="panel">
+            <div class="sr">
+                <input class="search" id="q" placeholder="Cari nama atau kode barang" autocomplete="off" autofocus>
+                <button class="btn" id="scan">Scan</button>
+                <button class="btn alt2" id="bc">Barcode uji</button>
+                <button class="btn alt2" id="addp">+ Barang</button>
+            </div>
+            <div class="cats" id="cats"></div>
+            <div class="tools">
+                <select id="srt" aria-label="Urutkan barang">
+                    <option value="">Urutan awal</option>
+                    <option value="n">Nama A-Z</option>
+                    <option value="lo">Harga termurah</option>
+                    <option value="hi">Harga termahal</option>
+                    <option value="st">Stok terbanyak</option>
+                </select>
+                <div class="vw" id="vw" role="group" aria-label="Tampilan">
+                    <button type="button" data-v="g" class="on">Kotak</button>
+                    <button type="button" data-v="l">Daftar</button>
+                </div>
+            </div>
+            <div class="grid" id="grid"></div>
+        </section>
+
+        <aside class="panel">
+            <h2>Keranjang belanja <span class="cc" id="cc">0</span></h2>
+            <div class="held" id="held"></div>
+            <div class="cart" id="cart"></div>
+            <div class="tot"><span>Jumlah barang</span><span id="items">0</span></div>
+            <div class="tot"><span>Subtotal</span><span id="stot">Rp0</span></div>
+            <div class="tot"><span>Diskon member</span><span id="sdisc">-Rp0</span></div>
+            <label class="opt">
+                <input type="checkbox" id="mem">
+                <span>Member Klik Mentari Mart (diskon <span id="mpl">5</span>%)</span>
+            </label>
+            <div id="msg" role="status"></div>
+            <div class="tot big"><span>Total</span><span id="total">Rp0</span></div>
+            <div class="pay">
+                <div class="seg" id="seg" role="group" aria-label="Metode pembayaran">
+                    <button type="button" data-v="Tunai" class="on">Tunai</button>
+                    <button type="button" data-v="QRIS">QRIS</button>
+                    <button type="button" data-v="Debit">Debit</button>
+                </div>
+                <div class="opt">
+                    <label for="met">Pembayaran</label>
+                    <select id="met">
+                        <option>Tunai</option>
+                        <option>QRIS</option>
+                        <option>Debit</option>
+                    </select>
+                </div>
+                <input id="paid" inputmode="numeric" placeholder="Uang bayar (Rp)">
+                <div class="quick" id="quick"></div>
+                <div class="qris" id="qris" hidden>
+                    <div id="qimg"></div>
+                    <b id="qtot"></b>
+                    <small id="qket"></small>
+                    <label class="qup">
+                        Unggah gambar QRIS toko
+                        <input type="file" id="qf" accept="image/*">
+                    </label>
+                </div>
+                <div class="kembali" id="kmb"><span>Kembalian</span><span>Rp0</span></div>
+                <div class="act">
+                    <button class="btn alt" id="clr">Kosongkan</button>
+                    <button class="btn alt2" id="hold" type="button">Tahan</button>
+                    <button class="btn" id="go" disabled>Bayar dan cetak struk</button>
+                </div>
+            </div>
+            <div class="hist" id="hist"></div>
+        </aside>
+    </main>
+
+    <div class="mbar" id="mbar">
+        <div>
+            <small id="mbn">0 barang</small>
+            <b id="mbt">Rp0</b>
+        </div>
+        <button class="btn" id="mbg" type="button">Lihat keranjang</button>
+    </div>
+
+    <div class="ovl" id="sov">
+        <div class="sbox">
+            <video id="vid" playsinline muted></video>
+            <div id="sst" role="status">Arahkan barcode ke kamera</div>
+            <div class="act">
+                <label class="btn alt2">
+                    Scan dari foto
+                    <input type="file" id="sf" accept="image/*" capture="environment" hidden>
+                </label>
+                <button class="btn" id="sx">Selesai</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="ovl" id="bov">
+        <div class="sbox">
+            <h2>Barcode uji</h2>
+            <div class="bl" id="bl"></div>
+            <button class="btn" id="bx">Tutup</button>
+        </div>
+    </div>
+
+    <div class="ovl" id="pov">
+        <div class="sbox">
+            <h2>Tambah barang</h2>
+            <input id="pnm" placeholder="Nama barang" maxlength="40" aria-label="Nama barang">
+            <input id="phg" inputmode="numeric" placeholder="Harga (Rp)" aria-label="Harga">
+            <input id="pst" inputmode="numeric" placeholder="Stok awal" aria-label="Stok awal">
+            <input id="pkt" list="kl" placeholder="Kategori (pilih atau ketik baru)" aria-label="Kategori">
+            <datalist id="kl"></datalist>
+            <div id="pms" role="status"></div>
+            <div class="act">
+                <button class="btn alt2" id="pcx">Batal</button>
+                <button class="btn" id="psv">Simpan barang</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="ovl" id="kov">
+        <div class="sbox">
+            <h2>Kelola Barang (Restock)</h2>
+            <input id="kq" placeholder="Cari nama atau kode" aria-label="Cari barang">
+            <div class="mlist" id="klist"></div>
+            <div id="kms" role="status"></div>
+            <button class="btn" id="kx">Selesai</button>
+        </div>
+    </div>
+
+    <div class="ovl" id="dov">
+        <div class="sbox">
+            <h2>Menu Diskon</h2>
+            <label class="mrow">
+                <span>Diskon member (%)</span>
+                <input id="dmem" type="number" min="0" max="90">
+            </label>
+            <input id="dq" placeholder="Cari barang untuk diberi diskon" aria-label="Cari barang">
+            <div class="mlist" id="dlist"></div>
+            <div id="dms" role="status"></div>
+            <button class="btn" id="dx">Selesai</button>
+        </div>
+    </div>
+
+    <div class="ovl" id="ovl">
+        <div>
+            <div class="struk" id="struk"></div>
+            <button class="btn" id="done" style="width:320px;margin-top:8px">Transaksi baru</button>
+        </div>
+    </div>
+
+    <div class="ovl" id="yov">
+        <div class="sbox">
+            <h2 id="yt"></h2>
+            <div class="prov" id="yp"></div>
+            <input id="yn" inputmode="numeric" maxlength="14">
+            <div class="nom" id="ym"></div>
+            <div id="ys" role="status"></div>
+            <div class="act">
+                <button class="btn alt2" id="yx">Batal</button>
+                <button class="btn" id="yok">Masukkan keranjang</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="ovl" id="aov">
+        <div class="sbox wide">
+            <div class="act" id="atab">
+                <button class="btn alt2" data-t="lap">Laporan harian</button>
+                <button class="btn alt2" data-t="stk">Stok</button>
+                <button class="btn alt2" data-t="sup">Supplier</button>
+                <button class="btn alt2" data-t="dat">Modal &amp; Cadangan</button>
+            </div>
+            <div id="abody"></div>
+            <button class="btn" id="ax">Tutup</button>
+        </div>
+    </div>
+
+    <!--   ::   JavaScript Link   ::   -->
+    <script src="js/data.js?v=8"></script>
+    <script src="js/utils.js?v=8"></script>
+    <script src="js/state.js?v=8"></script>
+    <script src="js/foto-data.js?v=8"></script>
+    <script src="js/icons.js?v=8"></script>
+    <script src="js/cart.js?v=8"></script>
+    <script src="js/barcode.js?v=8"></script>
+    <script src="js/catalog.js?v=8"></script>
+    <script src="js/cart-ui.js?v=8"></script>
+    <script src="js/receipt.js?v=8"></script>
+    <script src="js/scanner.js?v=8"></script>
+    <script src="js/profile.js?v=8"></script>
+    <script src="js/product.js?v=8"></script>
+    <script src="js/qris-default.js?v=8"></script>
+    <script src="js/qris.js?v=8"></script>
+    <script src="js/stock.js?v=8"></script>
+    <script src="js/discount.js?v=8"></script>
+    <script src="js/main.js?v=8"></script>
+    <script src="js/auth.js?v=8"></script>
+    <script src="js/shop-ui.js?v=8"></script>
+    <script src="js/shop-plus.js?v=8"></script>
+    <script src="js/header-ui.js?v=8"></script>
+    <script src="js/layanan.js?v=8"></script>
+    <script src="js/admin.js?v=8"></script>
+    <div id="cetak"></div>
+</body>
+</html>

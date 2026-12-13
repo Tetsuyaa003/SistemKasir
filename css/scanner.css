@@ -1,0 +1,7 @@
+/* scanner.css - Scan barcode: jendela kamera dan barcode uji */
+.sbox{background:var(--surf);color:var(--ink);width:min(440px,100%);max-height:90vh;overflow:auto;padding:16px;border-radius:22px;display:grid;gap:10px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.sbox video{width:100%;aspect-ratio:4/3;background:#000;border-radius:16px;object-fit:cover}
+#sst{font-size:13px;color:var(--mut);min-height:20px}
+.bl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.bl div{background:#fff;color:#111;padding:8px;border-radius:12px;font-size:11px;text-align:center;border:1px solid #e3e9f3}
+.bl svg{width:100%;display:block}

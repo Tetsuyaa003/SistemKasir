@@ -1,0 +1,21 @@
+/* header.css - Header modern: kartu kasir, ringkasan hari ini, jam, tombol menu (dimuat setelah shop.css) */
+header{padding:12px 22px 16px;gap:16px;background:linear-gradient(110deg,#07245e,#0b55c9)}
+header .clock{display:none}
+.ks{position:relative;margin-left:8px;padding:6px 20px 6px 6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:18px;gap:12px}
+.ks::before{content:"";position:absolute;left:38px;bottom:5px;width:12px;height:12px;border-radius:50%;background:#34d399;border:2px solid #0a3f95;z-index:1}
+.av{width:46px;height:46px;border-radius:14px;border:0;box-shadow:0 0 0 2px var(--yel);font-size:19px}
+#kn{border:0;border-bottom:1px solid transparent;font-size:15px;font-weight:800;width:160px;letter-spacing:-.01em;transition:border-color .15s}
+#kn:hover,#kn:focus{border-bottom-color:rgba(255,255,255,.6)}
+.ks small{margin-top:1px;opacity:.8;font-size:11.5px}
+.stats{display:flex;gap:8px;margin-left:auto}
+.st{min-width:112px;padding:7px 14px;border-radius:14px;background:rgba(7,36,94,.45);border:1px solid rgba(255,255,255,.12)}
+.st small{display:block;font-size:11px;opacity:.75;font-weight:500;white-space:nowrap}
+.st b{display:block;font-size:17px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.25}
+.st.tm b{color:var(--yel)}
+header .out{border:0;background:rgba(255,255,255,.14);padding:9px 16px;font-size:13px;transition:background .15s}
+header .out:hover{background:rgba(255,255,255,.26)}
+header #logout{background:var(--red)}
+header #logout:hover{background:#c50026}
+@media(max-width:1100px){.st.tm{display:none}}
+@media(max-width:900px){header{gap:10px}.stats{margin-left:0;order:5;flex:1 1 100%}.st{flex:1}.st.tm{display:block}}
+@media(max-width:600px){header{padding:10px 12px 14px}.ks{flex:1 1 100%;margin-left:0}#kn{width:100%}.st{min-width:0;padding:6px 10px}.st b{font-size:15px}.st.tm{display:none}}

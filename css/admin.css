@@ -1,0 +1,32 @@
+/* admin.css - hak akses, layanan, panel admin */
+body:not([data-role=admin]) :is(.adm,#kel,#dsb,#addp,#stats .st:not(.tm)){display:none!important}
+.prov,.nom{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.prov button,.nom button{display:flex;align-items:center;justify-content:center;gap:8px;flex:1 1 90px;padding:8px;border:2px solid #9bb8e8;border-radius:10px;background:#fff;color:#0a2a63;font:inherit;font-weight:700;cursor:pointer}
+.prov button{flex-direction:column}.prov img{width:56px;height:40px;object-fit:contain}
+.prov .on,.nom .on{border-color:#0a3f95;background:#ffe58a}
+.row .th img{width:100%;height:100%;object-fit:contain}
+#aov .wide{width:min(920px,96vw);max-height:92vh;overflow:auto}
+#abody{overflow-x:auto}#abody table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+#abody :is(td,th){padding:5px;border-bottom:1px solid #9bb8e855;text-align:left}
+#abody input[type=number]{width:80px}
+.alert{background:#fff1c2;color:#5c3b00;padding:10px;border-radius:8px;margin-top:8px}
+.ok{color:#14803c}#warn:not(:empty){background:#e4002b;color:#fff;border-radius:9px;padding:0 6px}
+
+.prov button,.nom button{display:flex;align-items:center;justify-content:center;gap:8px;flex:1 1 90px;padding:8px;border:2px solid #9bb8e8;border-radius:10px;background:#fff;color:#0a2a63;font:inherit;font-weight:700;cursor:pointer}
+.topup{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 10px;border:0;border-radius:16px;background:#fff;color:#0a2a63;font:inherit;cursor:pointer}
+.topup img{width:90px;height:70px;object-fit:contain}
+#cetak{display:none}
+@page{size:A4;margin:0}
+@media print{html,body.cetak{background:#fff;margin:0;padding:0;height:auto;min-height:0}body.cetak>*:not(#cetak){display:none!important}
+body.cetak>#cetak{display:block;box-sizing:border-box;padding:15mm;color:#000;font:11pt/1.45 Arial,sans-serif;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#cetak :is(h1,h2,p){text-align:center;margin:3px 0}#cetak h2{border-top:2px solid #000;margin-top:8px;padding-top:8px;font-size:13pt}
+#cetak h3{font-size:11pt;margin:16px 0 6px}#cetak table{width:100%;border-collapse:collapse}
+#cetak :is(td,th){border:1px solid #000;padding:5px 8px;text-align:left}#cetak th{background:#eee;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#cetak .rinci td:is(:first-child,:nth-child(4)){text-align:center}#cetak .rinci td:nth-child(n+5),#cetak .rek td:last-child{text-align:right;white-space:nowrap}
+#cetak .rek tr:last-child{font-weight:700}#cetak .rek td:last-child{width:32%}#cetak .blok{break-inside:avoid}
+#cetak .ttd{display:flex;justify-content:space-between;align-items:flex-end;text-align:center;margin:28px 0 24px}
+#cetak .ttd>div{width:40%}#cetak .ttd span{display:block;margin:64px 0 3px;border-bottom:1px solid #000;font-weight:700}}
+/* kategori bisa digeser */
+#cats.cats{display:flex;flex-wrap:nowrap;overflow-x:auto!important;min-width:0;padding-bottom:10px;scrollbar-width:thin!important;scrollbar-color:#0b55c9 #dbe6fb}
+#cats.cats::-webkit-scrollbar{display:block!important;height:10px}
+#cats.cats .cat{flex:0 0 auto}

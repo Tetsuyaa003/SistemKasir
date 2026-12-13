@@ -1,0 +1,36 @@
+/* cart.css - Keranjang, total, diskon, metode dan input pembayaran */
+aside h2{margin-bottom:10px}
+.cart{flex:1 0 130px;overflow:auto;margin:0 -6px;padding:0 6px}
+.row>div{min-width:0}
+.row{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:8px 10px 8px 8px;margin-bottom:8px;border-radius:16px;background:var(--bg)}
+.row .nm{font-weight:700;font-size:14px;line-height:1.25}
+.row .un{color:var(--mut);font-size:12px}
+.th{width:46px;height:46px;flex:none}
+.th .ph{margin:0;height:100%}
+.qty{display:flex;align-items:center;gap:2px;background:var(--surf);border-radius:99px;padding:2px}
+.qty button{width:28px;height:28px;border:0;border-radius:50%;background:var(--soft);color:var(--blue);font-weight:800;cursor:pointer}
+.qty span{min-width:24px;text-align:center;font-weight:700}
+.sub{font-variant-numeric:tabular-nums;font-weight:700;min-width:76px;text-align:right}
+.cart+.tot{margin-top:8px;padding-top:10px;border-top:1px dashed var(--line)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;font-size:14px;color:var(--mut)}
+.tot span+span{color:var(--ink);font-weight:600}
+.tot.big{margin-top:8px;padding:10px 16px;align-items:center;border-radius:16px;background:linear-gradient(120deg,#0a3f95,#1366e0);color:#fff;font-size:15px;font-weight:600}
+.tot.big span+span{color:#fff;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.opt{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.opt label{color:var(--mut);font-weight:600}
+.opt select{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-weight:600}
+.opt input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+#msg{color:var(--red);font-size:13px;margin-top:4px}
+#msg:empty{display:none}
+.pay{margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.pay input{width:100%;min-width:0;padding:10px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-size:20px;font-weight:700;text-align:right;transition:border-color .15s}
+.pay input:focus{outline:0;border-color:var(--blue)}
+.pay input:disabled{opacity:.5}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.quick:empty{display:none}
+.quick button{flex:1;min-width:64px;padding:8px 6px;border:0;border-radius:12px;background:var(--soft);color:var(--blue);font-weight:700;cursor:pointer}
+.quick button:hover{filter:brightness(.96)}
+.kembali{display:flex;justify-content:space-between;align-items:center;font-weight:700;padding:10px 14px;border-radius:12px;background:var(--bg)}
+.kembali.neg{background:rgba(228,0,43,.1);color:var(--red)}
+.kembali.pos{background:rgba(18,161,91,.12);color:var(--ok)}
+#go{padding:14px;font-size:16px}

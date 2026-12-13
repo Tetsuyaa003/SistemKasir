@@ -1,0 +1,26 @@
+/* catalog.css - Katalog produk: pencarian, kategori, kartu produk, foto */
+.sr{display:flex;gap:8px}
+.search{flex:1;min-width:0;padding:13px 16px 13px 44px;border:2px solid transparent;border-radius:14px;color:var(--ink);background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center;transition:border-color .15s,background-color .15s}
+.search:focus{outline:0;border-color:var(--blue);background-color:var(--surf)}
+.sr .btn:not(.alt2){flex:0 0 auto;padding:0 20px;background:linear-gradient(180deg,#1a6df0,#0b55c9);box-shadow:0 6px 16px rgba(11,85,201,.3)}
+.sr .btn.alt2{flex:0 0 auto;padding:0 14px}
+.cats{display:flex;gap:8px;overflow-x:auto;margin:14px -4px;padding:2px 4px 6px;scrollbar-width:none}
+.cat{flex:none;border:0;background:var(--bg);color:var(--ink);padding:8px 16px;border-radius:99px;cursor:pointer;font-weight:600;transition:background .15s,color .15s}
+.cat:hover{background:var(--soft)}
+.cat.on{background:var(--acc);color:#fff;box-shadow:0 4px 12px rgba(11,85,201,.35)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.pw{position:relative}
+.prod{display:flex;flex-direction:column;width:100%;height:100%;text-align:left;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:18px;padding:10px;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.prod:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--blue)}
+.prod:active{transform:scale(.98)}
+.prod:focus-visible{outline:2px solid var(--blue)}
+.prod b{display:block;font-size:14px;font-weight:700;line-height:1.3}
+.prod small{color:var(--mut);font-size:12px;margin-top:2px}
+.prod .pr{margin-top:auto;padding-top:8px;font-weight:800;font-size:16px;color:var(--red)}
+:root[data-theme="dark"] .prod .pr{color:#ff7a8f}
+.prod:disabled{opacity:.45;cursor:not-allowed}
+.prod:disabled:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.ph{width:100%;aspect-ratio:1;border-radius:12px;background:radial-gradient(circle at 50% 35%,var(--ph1),var(--soft));display:block;object-fit:cover;margin-bottom:8px}
+.cam{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.95);color:#0f1b33;border-radius:99px;font-size:11px;font-weight:700;padding:3px 10px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.cam input{display:none}
+@media(max-width:600px){.sr{flex-wrap:wrap}.search{flex:1 1 100%}.sr .btn:not(.alt2),.sr .btn.alt2{flex:1 1 0;padding:12px 8px}}

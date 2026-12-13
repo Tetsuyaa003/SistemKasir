@@ -1,0 +1,13 @@
+/* layout.css - Kerangka halaman: header, grid utama, panel */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:linear-gradient(110deg,#0a3f95,#1366e0);color:#fff;padding:12px 20px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 6px 22px rgba(10,63,149,.35)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--yel) 0 62%,var(--red) 62%)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0a3f95;z-index:11}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.02em;background:#fff;color:#0a3f95;padding:3px 12px;border-radius:10px;box-shadow:inset 0 -4px 0 var(--red)}
+header .sub{opacity:.85;font-size:13px;font-weight:500}
+header .clock{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600;font-size:13px;background:rgba(255,255,255,.14);padding:6px 14px;border-radius:99px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;padding:18px;max-width:1360px;margin:0 auto;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:12px}}
+@media(max-width:600px){header{padding:10px 12px 14px;gap:10px}header .sub{display:none}header .clock{margin-left:0}#kn{width:110px}}
+.panel{background:var(--surf);border-radius:22px;padding:16px;box-shadow:var(--sh)}
+aside.panel{position:sticky;top:calc(env(safe-area-inset-top,0px) + 88px);display:flex;flex-direction:column;max-height:calc(100vh - 108px);overflow:auto}
+@media(max-width:900px){aside.panel{position:static;max-height:none}}
