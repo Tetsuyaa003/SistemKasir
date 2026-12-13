@@ -1,4 +1,4 @@
-/* admin.js - Laporan harian, untung rugi, stok (+ kertas struk), supplier, laporan masuk dari kasir */
+/* admin.js - Laporan harian, untung rugi, stok, supplier, laporan masuk dari kasir */
 const muat = (k, d) => {
     try {
         return JSON.parse(localStorage.getItem(k)) || d;
@@ -51,8 +51,6 @@ function peringatan() {
         }
         return arr;
     });
-    const krt = typeof getKertas === "function" ? getKertas() : parseInt(localStorage.getItem("kasir-kertas") ?? "50");
-    if (krt <= 5) a.unshift(`Kertas Struk: sisa ${krt} (segera isi ulang)`);
     return a;
 }
 
@@ -102,28 +100,21 @@ function laporanDariKasir() {
     ${daftar.length ? `<button class="btn" data-hapus-lapkasir="1">Hapus Semua Laporan Kasir</button>` : ""}
     <h3>Laporan Shift Masuk dari Kasir</h3>
     <table>
-        ${baris(["Waktu Kirim", "Kasir", "Trx", "Total Penjualan", "Tunai / Non-Tunai", "Sisa Kertas", "Catatan"], "th")}
+        ${baris(["Waktu Kirim", "Kasir", "Trx", "Total Penjualan", "Tunai / Non-Tunai", "Catatan"], "th")}
         ${daftar.map(x => baris([
             esc(x.waktu),
             esc(x.kasir),
             x.jumlahTrx,
             rp(x.totalPenjualan),
             `${rp(x.tunai)} / ${rp(x.nonTunai)}`,
-            x.sisaKertas,
             esc(x.catatan)
-        ])).join("") || '<tr><td colspan="7">Belum ada laporan masuk dari kasir.</td></tr>'}
+        ])).join("") || '<tr><td colspan="6">Belum ada laporan masuk dari kasir.</td></tr>'}
     </table>`;
 }
 
 function stok() {
     const w = peringatan(), f = (k, n, v, t = "number") => `<input data-k="${k}" data-f="${n}" type="${t}" min="0" value="${esc(v)}" aria-label="${n}">`;
-    const krt = typeof getKertas === "function" ? getKertas() : parseInt(localStorage.getItem("kasir-kertas") ?? "50");
     return `${w.length ? `<div class="alert"><b>Perlu perhatian</b><br>${w.join("<br>")}</div>` : ""}
-    <div style="margin:10px 0;padding:10px;border:1px solid #ddd;border-radius:6px;">
-        <b>Stok Kertas Struk Kasir:</b> 
-        <input id="inp-kertas" type="number" min="0" value="${krt}" style="width:90px;"> 
-        <small>(Otomatis berkurang 1 setiap cetak struk transaksi)</small>
-    </div>
     <table>${baris(["Barang", "Stok", "Minimum", "Harga modal", "Supplier", "Kedaluwarsa", ""], "th")}${P.map(p => {
         const i = info(p.k);
         return baris([
@@ -176,14 +167,6 @@ $("abody").onchange = e => {
     const t = e.target, { k, f } = t.dataset;
     if (t.id === "atgl") {
         tgl = t.value;
-        gambar();
-        return;
-    }
-    if (t.id === "inp-kertas") {
-        const val = Math.max(0, parseInt(t.value) || 0);
-        if (typeof setKertas === "function") setKertas(val);
-        else localStorage.setItem("kasir-kertas", val);
-        if (typeof showHist === "function") showHist();
         gambar();
         return;
     }

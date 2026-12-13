@@ -1,11 +1,4 @@
-/* receipt.js - Struk, cetak otomatis & cek kertas, riwayat transaksi, laporan kasir */
-const getKertas = () => {
-    const v = localStorage.getItem("kasir-kertas");
-    return v === null ? 50 : Math.max(0, parseInt(v) || 0);
-};
-const setKertas = n => {
-    localStorage.setItem("kasir-kertas", Math.max(0, parseInt(n) || 0));
-};
+/* receipt.js - Struk, cetak otomatis, riwayat transaksi, laporan kasir */
 
 function struk(r) {
     const L = (a, b) => `<div class="l"><span>${a}</span><span>${b}</span></div>`;
@@ -15,13 +8,6 @@ function struk(r) {
 }
 
 function cetakStrukOtomatis() {
-    const sisa = getKertas();
-    if (sisa <= 0) {
-        if (typeof note === "function") note("Stok kertas struk habis! Struk tidak dicetak otomatis.");
-        else alert("Stok kertas struk habis! Struk tidak dicetak otomatis.");
-        return;
-    }
-    setKertas(sisa - 1);
     document.body.classList.add("cetak-struk");
     setTimeout(() => {
         window.print();
@@ -37,11 +23,10 @@ function showHist() {
     const infoTrx = hist.length
         ? `Hari ini: ${hist.length} transaksi, total ${rp(hist.reduce((s, r) => s + r.t, 0))}. <button id="lh">Lihat struk terakhir</button>`
         : "Belum ada transaksi.";
-    const infoKertas = ` | Sisa kertas struk: <b>${getKertas()}</b> roll/lembar`;
     const btnLapKasir = isKasir
         ? `<div class="lap-kasir-bar"><button type="button" id="btn-lap-kasir">Kirim Laporan ke Admin</button></div>`
         : "";
-    $("hist").innerHTML = infoTrx + infoKertas + btnLapKasir;
+    $("hist").innerHTML = infoTrx + btnLapKasir;
 }
 
 $("go").onclick = () => {
@@ -125,9 +110,8 @@ function bukaModalLaporanKasir() {
                 <div><span>Total Penjualan</span><b>${rp(totalJual)}</b></div>
                 <div><span>Pembayaran Tunai</span><b>${rp(tunai)}</b></div>
                 <div><span>Non-Tunai / QRIS</span><b>${rp(nonTunai)}</b></div>
-                <div><span>Sisa Kertas Struk</span><b>${getKertas()}</b></div>
             </div>
-            <label for="cat-lap-kasir">Catatan untuk Admin (kendala, selisih kas, permintaan kertas, dll):</label>
+            <label for="cat-lap-kasir">Catatan untuk Admin (kendala, selisih kas, dll):</label>
             <textarea id="cat-lap-kasir" rows="3" placeholder="Tulis catatan operasional shift..."></textarea>
             <div class="aksi-lap">
                 <button type="button" id="batal-lap-kasir" class="btn-batal">Batal</button>
@@ -149,7 +133,6 @@ function bukaModalLaporanKasir() {
             totalPenjualan: totalJual,
             tunai,
             nonTunai,
-            sisaKertas: getKertas(),
             catatan: $("cat-lap-kasir").value.trim() || "-",
             dibaca: false
         });
