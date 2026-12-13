@@ -1,5 +1,23 @@
 /* product.css - Form tambah barang */
-.sbox input{padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
-.sbox input:focus{outline:0;border-color:var(--blue)}
-.sbox input[type=file]{display:none}
-#pms{color:var(--red);font-size:13px;min-height:18px}
+.sbox input {
+    padding: 12px 14px;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--ink)
+}
+
+.sbox input:focus {
+    outline: 0;
+    border-color: var(--blue)
+}
+
+.sbox input[type=file] {
+    display: none
+}
+
+#pms {
+    color: var(--red);
+    font-size: 13px;
+    min-height: 18px
+}

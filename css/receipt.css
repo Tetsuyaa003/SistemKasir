@@ -1,7 +1,43 @@
 /* receipt.css - Struk pembayaran dan rekap transaksi */
-.struk{background:#fff;color:#111;width:320px;max-height:90vh;overflow:auto;padding:18px 16px;font:13px/1.5 "Courier New",monospace;border-radius:10px 10px 4px 4px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.struk .c{text-align:center}
-.struk hr{border:0;border-top:1px dashed #555}
-.struk .l{display:flex;justify-content:space-between;gap:8px}
-.hist{margin-top:12px;font-size:13px;color:var(--mut);text-align:center}
-.hist button{background:none;border:0;color:var(--blue);font-weight:700;cursor:pointer;padding:0}
+.struk {
+    background: #fff;
+    color: #111;
+    width: 320px;
+    max-height: 90vh;
+    overflow: auto;
+    padding: 18px 16px;
+    font: 13px/1.5 "Courier New",monospace;
+    border-radius: 10px 10px 4px 4px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.45)
+}
+
+.struk .c {
+    text-align: center
+}
+
+.struk hr {
+    border: 0;
+    border-top: 1px dashed #555
+}
+
+.struk .l {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px
+}
+
+.hist {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--mut);
+    text-align: center
+}
+
+.hist button {
+    background: none;
+    border: 0;
+    color: var(--blue);
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0
+}

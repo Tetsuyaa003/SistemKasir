@@ -1,10 +1,55 @@
 /* qris.css - Tampilan gambar QRIS */
-.qris{display:grid;justify-items:center;gap:4px;background:#fff;color:#111;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
-.qris[hidden]{display:none}
-.qris img,.qris svg{display:block;width:200px;max-width:100%;height:auto}
-.qris b{font-size:18px}
-.qup{color:#0b55c9;font-weight:700;font-size:13px;cursor:pointer}
-.qup input{position:absolute;opacity:0;width:1px;height:1px}
-.qup:focus-within{outline:2px solid #0b55c9}
-.qris img{width:min(300px,100%);border-radius:8px}
-.qris .qk{font-size:12px;color:#555}
+.qris {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    background: #fff;
+    color: #111;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center
+}
+
+.qris[hidden] {
+    display: none
+}
+
+.qris img,.qris svg {
+    display: block;
+    width: 200px;
+    max-width: 100%;
+    height: auto
+}
+
+.qris b {
+    font-size: 18px
+}
+
+.qup {
+    color: #0b55c9;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer
+}
+
+.qup input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px
+}
+
+.qup:focus-within {
+    outline: 2px solid #0b55c9
+}
+
+.qris img {
+    width: min(300px,100%);
+    border-radius: 8px
+}
+
+.qris .qk {
+    font-size: 12px;
+    color: #555
+}

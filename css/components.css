@@ -1,10 +1,66 @@
 /* components.css - Komponen bersama: tombol, overlay/modal, aksi, keadaan kosong */
-.btn{flex:1;padding:13px 16px;border:0;border-radius:14px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(180deg,#17b36a,#0e9a58);box-shadow:0 6px 16px rgba(18,161,91,.3);transition:transform .12s,box-shadow .12s}
-.btn:hover:not(:disabled){transform:translateY(-1px)}
-.btn.alt{background:transparent;color:var(--red);border:1.5px solid var(--red);box-shadow:none;flex:0 0 auto}
-.btn.alt2{background:transparent;color:var(--blue);border:1.5px solid var(--blue);box-shadow:none;text-align:center}
-.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
-.act{display:flex;gap:8px}
-.ovl{position:fixed;inset:0;background:rgba(10,18,34,.62);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
-.ovl.show{display:flex}
-.empty{padding:30px 10px;color:var(--mut);text-align:center}
+.btn {
+    flex: 1;
+    padding: 13px 16px;
+    border: 0;
+    border-radius: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(180deg,#17b36a,#0e9a58);
+    box-shadow: 0 6px 16px rgba(18,161,91,.3);
+    transition: transform .12s,box-shadow .12s
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-1px)
+}
+
+.btn.alt {
+    background: transparent;
+    color: var(--red);
+    border: 1.5px solid var(--red);
+    box-shadow: none;
+    flex: 0 0 auto
+}
+
+.btn.alt2 {
+    background: transparent;
+    color: var(--blue);
+    border: 1.5px solid var(--blue);
+    box-shadow: none;
+    text-align: center
+}
+
+.btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+    box-shadow: none
+}
+
+.act {
+    display: flex;
+    gap: 8px
+}
+
+.ovl {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,18,34,.62);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 20
+}
+
+.ovl.show {
+    display: flex
+}
+
+.empty {
+    padding: 30px 10px;
+    color: var(--mut);
+    text-align: center
+}

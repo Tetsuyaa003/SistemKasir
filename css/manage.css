@@ -1,11 +1,67 @@
 /* manage.css - Kelola barang, menu diskon, dan harga diskon di katalog */
-.mlist{max-height:45vh;overflow:auto;display:grid;gap:6px}
-.mrow{display:flex;align-items:center;gap:8px}
-.mrow span{flex:1;min-width:0;font-weight:600;font-size:14px}
-.mrow small{display:block;color:var(--mut);font-weight:500}
-.mrow small.low{color:var(--red)}
-.sbox .mrow input{width:86px;padding:8px}
-.mbtn{border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:700;padding:9px 12px;cursor:pointer}
-#kms,#dms{font-size:13px;color:var(--mut);min-height:18px}
-.prod .pr s{display:block;color:var(--mut);font-size:12px;font-weight:500}
-.prod .pr em{font-style:normal;font-size:11px;background:var(--yel);color:#111;border-radius:6px;padding:1px 5px}
+.mlist {
+    max-height: 45vh;
+    overflow: auto;
+    display: grid;
+    gap: 6px
+}
+
+.mrow {
+    display: flex;
+    align-items: center;
+    gap: 8px
+}
+
+.mrow span {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+    font-size: 14px
+}
+
+.mrow small {
+    display: block;
+    color: var(--mut);
+    font-weight: 500
+}
+
+.mrow small.low {
+    color: var(--red)
+}
+
+.sbox .mrow input {
+    width: 86px;
+    padding: 8px
+}
+
+.mbtn {
+    border: 0;
+    border-radius: 10px;
+    background: var(--acc);
+    color: #fff;
+    font-weight: 700;
+    padding: 9px 12px;
+    cursor: pointer
+}
+
+#kms,#dms {
+    font-size: 13px;
+    color: var(--mut);
+    min-height: 18px
+}
+
+.prod .pr s {
+    display: block;
+    color: var(--mut);
+    font-size: 12px;
+    font-weight: 500
+}
+
+.prod .pr em {
+    font-style: normal;
+    font-size: 11px;
+    background: var(--yel);
+    color: #111;
+    border-radius: 6px;
+    padding: 1px 5px
+}

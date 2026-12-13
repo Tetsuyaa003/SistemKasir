@@ -26,7 +26,6 @@
     <link rel="stylesheet" href="css/admin.css?v=8">
 </head>
 <body>
-    <!-- Login Page -->
     <div class="ovl show" id="lov">
         <div class="lcard">
             <div class="lhero">
@@ -60,9 +59,9 @@
             <form class="sbox lbox" id="lf">
                 <h2 style="text-align: center;">Selamat Datang</h2>
                 <label for="lu" style="padding-left: 5%">Username</label>
-                <input id="lu" autocomplete="username" autocapitalize="none" placeholder="ketik username" required>
+                <input id="lu" autocomplete="username" autocapitalize="none" placeholder="username" required>
                 <label for="lp" style="padding-left: 5%">Password</label>
-                <input id="lp" type="password" autocomplete="current-password" placeholder="masukkan password" required>
+                <input id="lp" type="password" autocomplete="current-password" placeholder="password" required>
                 <label class="see">
                     <input type="checkbox" id="lsee"> Tampilkan password
                 </label>
@@ -114,7 +113,7 @@
             <div class="sr">
                 <input class="search" id="q" placeholder="Cari nama atau kode barang" autocomplete="off" autofocus>
                 <button class="btn" id="scan">Scan</button>
-                <button class="btn alt2" id="bc">Barcode uji</button>
+                <button class="btn alt2" id="bc" style="visibility: hidden;">Barcode</button>
                 <button class="btn alt2" id="addp">+ Barang</button>
             </div>
             <div class="cats" id="cats"></div>
