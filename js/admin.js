@@ -1,4 +1,4 @@
-/* admin.js - Laporan harian, untung rugi, stok, supplier, laporan masuk dari kasir */
+/* admin.js - Laporan harian, untung rugi, stok, supplier */
 const muat = (k, d) => {
     try {
         return JSON.parse(localStorage.getItem(k)) || d;
@@ -73,11 +73,7 @@ function laporan() {
         });
     });
     const buang = RUGI.filter(r => r.d === tgl).reduce((s, r) => s + r.v, 0), net = jual - modal - buang;
-    const lapKasir = muat("kasir-laporan-shift", []);
-    const blmBaca = lapKasir.filter(x => !x.dibaca).length;
-
-    return `<button class="btn" data-print="1">Cetak laporan</button> 
-    <button class="btn alt2" data-t="lapkasir">Laporan dari Kasir ${blmBaca ? `(${blmBaca} baru)` : ""}</button>
+    return `<button class="btn" data-print="1">Cetak laporan</button>
     <label>Tanggal <input type="date" id="atgl" value="${tgl}"></label>
     <table>${[
         ["Jumlah transaksi", tr.length],
@@ -88,28 +84,6 @@ function laporan() {
         [net < 0 ? "Rugi bersih" : "Untung bersih", `<b class="${net < 0 ? "low" : "ok"}">${rp(Math.abs(net))}</b>`]
     ].map(a => baris(a)).join("")}</table>
     <table>${baris(["Barang", "Terjual", "Penjualan", "Untung/rugi (setelah diskon)"], "th")}${Object.entries(g).map(([n, x]) => baris([esc(n), x.q, rp(x.j), rp(x.u)])).join("") || baris(["Belum ada penjualan"])}</table>`;
-}
-
-function laporanDariKasir() {
-    const daftar = muat("kasir-laporan-shift", []);
-    if (daftar.some(x => !x.dibaca)) {
-        daftar.forEach(x => x.dibaca = true);
-        simpan("kasir-laporan-shift", daftar);
-    }
-    return `<button class="btn alt2" data-t="lap">Kembali ke Laporan Penjualan</button> 
-    ${daftar.length ? `<button class="btn" data-hapus-lapkasir="1">Hapus Semua Laporan Kasir</button>` : ""}
-    <h3>Laporan Shift Masuk dari Kasir</h3>
-    <table>
-        ${baris(["Waktu Kirim", "Kasir", "Trx", "Total Penjualan", "Tunai / Non-Tunai", "Catatan"], "th")}
-        ${daftar.map(x => baris([
-            esc(x.waktu),
-            esc(x.kasir),
-            x.jumlahTrx,
-            rp(x.totalPenjualan),
-            `${rp(x.tunai)} / ${rp(x.nonTunai)}`,
-            esc(x.catatan)
-        ])).join("") || '<tr><td colspan="6">Belum ada laporan masuk dari kasir.</td></tr>'}
-    </table>`;
 }
 
 function stok() {
@@ -134,13 +108,12 @@ function supplier() {
 }
 
 function tanda() {
-    const blmBaca = muat("kasir-laporan-shift", []).filter(x => !x.dibaca).length;
-    const totalWarn = peringatan().length + blmBaca;
+    const totalWarn = peringatan().length;
     $("warn").textContent = totalWarn || "";
 }
 
 function gambar() {
-    const mapTab = { lap: laporan, lapkasir: laporanDariKasir, stk: stok, sup: supplier, dat: data };
+    const mapTab = { lap: laporan, stk: stok, sup: supplier, dat: data };
     $("abody").innerHTML = (mapTab[tab] || laporan)();
     tanda();
 }
@@ -189,13 +162,6 @@ $("abody").onclick = e => {
     if (d.t) {
         tab = d.t;
         gambar();
-        return;
-    }
-    if (d.hapusLapkasir) {
-        if (confirm("Hapus semua riwayat laporan dari kasir?")) {
-            localStorage.removeItem("kasir-laporan-shift");
-            gambar();
-        }
         return;
     }
     if (d.print) {

@@ -1,4 +1,4 @@
-/* receipt.js - Struk, cetak otomatis, riwayat transaksi, laporan kasir */
+/* receipt.js - Struk, cetak otomatis, riwayat transaksi */
 
 function struk(r) {
     const L = (a, b) => `<div class="l"><span>${a}</span><span>${b}</span></div>`;
@@ -19,14 +19,10 @@ window.addEventListener("afterprint", () => {
 });
 
 function showHist() {
-    const isKasir = document.body.dataset.role !== "admin";
     const infoTrx = hist.length
         ? `Hari ini: ${hist.length} transaksi, total ${rp(hist.reduce((s, r) => s + r.t, 0))}. <button id="lh">Lihat struk terakhir</button>`
         : "Belum ada transaksi.";
-    const btnLapKasir = isKasir
-        ? `<div class="lap-kasir-bar"><button type="button" id="btn-lap-kasir">Kirim Laporan ke Admin</button></div>`
-        : "";
-    $("hist").innerHTML = infoTrx + btnLapKasir;
+    $("hist").innerHTML = infoTrx;
 }
 
 $("go").onclick = () => {
@@ -81,64 +77,4 @@ $("hist").onclick = e => {
         $("struk").innerHTML = struk(hist[hist.length - 1]);
         $("ovl").classList.add("show");
     }
-    if (e.target.id === "btn-lap-kasir") {
-        bukaModalLaporanKasir();
-    }
 };
-
-function bukaModalLaporanKasir() {
-    if (document.body.dataset.role === "admin") return;
-    const tglHariIni = new Date().toLocaleDateString("en-CA");
-    const trHariIni = hist.filter(r => r.ts && new Date(r.ts).toLocaleDateString("en-CA") === tglHariIni);
-    const totalJual = trHariIni.reduce((s, r) => s + r.t, 0);
-    const tunai = trHariIni.filter(r => (r.m || "Tunai") === "Tunai").reduce((s, r) => s + r.t, 0);
-    const nonTunai = totalJual - tunai;
-
-    let ovl = $("ovl-lap-kasir");
-    if (!ovl) {
-        ovl = document.createElement("div");
-        ovl.id = "ovl-lap-kasir";
-        ovl.className = "ovl-lap";
-        document.body.appendChild(ovl);
-    }
-    ovl.innerHTML = `
-        <div class="box-lap">
-            <h3>Laporan Shift Kasir ke Admin</h3>
-            <p class="sub-lap">Tanggal: ${tglHariIni} | Kasir: <b>${(typeof kname === "function" ? kname() : "Kasir 01")}</b></p>
-            <div class="ringkas-lap">
-                <div><span>Jumlah Transaksi</span><b>${trHariIni.length}</b></div>
-                <div><span>Total Penjualan</span><b>${rp(totalJual)}</b></div>
-                <div><span>Pembayaran Tunai</span><b>${rp(tunai)}</b></div>
-                <div><span>Non-Tunai / QRIS</span><b>${rp(nonTunai)}</b></div>
-            </div>
-            <label for="cat-lap-kasir">Catatan untuk Admin (kendala, selisih kas, dll):</label>
-            <textarea id="cat-lap-kasir" rows="3" placeholder="Tulis catatan operasional shift..."></textarea>
-            <div class="aksi-lap">
-                <button type="button" id="batal-lap-kasir" class="btn-batal">Batal</button>
-                <button type="button" id="kirim-lap-kasir" class="btn-kirim">Kirim ke Admin</button>
-            </div>
-        </div>
-    `;
-    ovl.classList.add("show");
-
-    $("batal-lap-kasir").onclick = () => ovl.classList.remove("show");
-    $("kirim-lap-kasir").onclick = () => {
-        const daftar = JSON.parse(localStorage.getItem("kasir-laporan-shift") || "[]");
-        daftar.unshift({
-            id: Date.now(),
-            waktu: now(),
-            tanggal: tglHariIni,
-            kasir: (typeof kname === "function" ? kname() : "Kasir 01"),
-            jumlahTrx: trHariIni.length,
-            totalPenjualan: totalJual,
-            tunai,
-            nonTunai,
-            catatan: $("cat-lap-kasir").value.trim() || "-",
-            dibaca: false
-        });
-        localStorage.setItem("kasir-laporan-shift", JSON.stringify(daftar));
-        ovl.classList.remove("show");
-        if (typeof note === "function") note("Laporan kasir berhasil dikirim ke Admin.");
-        else alert("Laporan kasir berhasil dikirim ke Admin.");
-    };
-}
