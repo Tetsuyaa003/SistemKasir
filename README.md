@@ -2,6 +2,8 @@
 
 Aplikasi kasir (*Point of Sale*) modern bergaya minimarket berbasis web yang dibangun menggunakan **HTML5, CSS3, dan Vanilla JavaScript**. Aplikasi ini berjalan langsung di browser tanpa memerlukan server, database eksternal, ataupun proses instalasi, dengan penyimpanan data lokal menggunakan `localStorage` dan `sessionStorage`.
 
+Panduan lengkap penggunaan aplikasi tersedia dalam format Word: [Unduh Panduan Aplikasi Mentari Mart](Panduan_Aplikasi_Mentari_Mart.docx).
+
 ## Fitur Utama
 
 ### Transaksi & Katalog Kasir
