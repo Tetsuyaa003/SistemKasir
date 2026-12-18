@@ -8,7 +8,6 @@ Panduan lengkap penggunaan aplikasi tersedia dalam format Word: [Unduh Panduan A
 
 ### Transaksi & Katalog Kasir
 - **Katalog Produk Interaktif**: Pencarian nama/kode barang, filter kategori, pengurutan (nama, harga, stok), serta pilihan tampilan kotak (*grid*) dan daftar (*list*).
-- **Scan & Barcode Uji**: Pemindaian barcode produk melalui kamera atau unggah foto, serta daftar barcode uji siap pakai.
 - **Keranjang Belanja & Tahan Pesanan**: Tambah/kurangi jumlah item, lencana stok menipis, fitur tahan (*hold*) pesanan, dan unggah foto produk kustom.
 - **Layanan Digital (Top Up)**: Simulasi pembelian **Pulsa**, **Token Listrik (PLN)**, dan **Top Up E-Wallet** (OVO, ShopeePay, DANA, GoPay).
 
